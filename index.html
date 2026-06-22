@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9d4edd">
+  <title>仁济由由生活园保卫战</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <h1>仁济由由生活园保卫战</h1>
+          <p>玲娜贝儿守护队 · 基础试玩版</p>
+        </div>
+      </div>
+      <div class="status-strip" aria-label="游戏状态">
+        <div><span>关卡</span><strong id="levelValue">1 / 5</strong></div>
+        <div><span>核心</span><strong id="lifeValue">❤️ 20</strong></div>
+        <div><span>星币</span><strong id="goldValue">⭐ 260</strong></div>
+        <div><span>来袭</span><strong id="enemyValue">0</strong></div>
+      </div>
+      <div class="quick-actions">
+        <button id="pauseBtn" class="icon-button" title="暂停">Ⅱ</button>
+        <button id="speedBtn" class="icon-button wide" title="游戏速度">×1</button>
+        <button id="muteBtn" class="icon-button" title="声音">♪</button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <div class="battlefield-wrap">
+        <canvas id="gameCanvas" width="1400" height="760" aria-label="仁济由由生活园塔防战场"></canvas>
+        <div id="toast" class="toast" role="status"></div>
+        <div id="announcement" class="announcement" aria-live="polite"></div>
+      </div>
+
+      <aside class="control-panel">
+        <section>
+          <div class="section-heading">
+            <span>守护队</span>
+            <small>先选角色，再点地图上的光圈</small>
+          </div>
+          <div id="towerShop" class="tower-shop">
+            <button class="tower-card selected" data-tower="scout">
+              <span class="tower-avatar scout-avatar"><img src="assets/linabell.png" alt=""></span>
+              <span class="tower-copy">
+                <strong>勇气玲娜贝儿</strong>
+                <small>快速单体攻击</small>
+                <em>⭐ 80</em>
+              </span>
+            </button>
+            <button class="tower-card" data-tower="frost">
+              <span class="tower-avatar frost-avatar"><img src="assets/linabell.png" alt=""></span>
+              <span class="tower-copy">
+                <strong>冰晶玲娜贝儿</strong>
+                <small>降低奶龙速度</small>
+                <em>⭐ 110</em>
+              </span>
+            </button>
+            <button class="tower-card" data-tower="star">
+              <span class="tower-avatar star-avatar"><img src="assets/linabell.png" alt=""></span>
+              <span class="tower-copy">
+                <strong>星光玲娜贝儿</strong>
+                <small>范围爆炸攻击</small>
+                <em>⭐ 150</em>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section id="towerInspector" class="inspector disabled">
+          <div class="section-heading">
+            <span>角色信息</span>
+            <small id="selectedTowerLabel">点击已部署角色</small>
+          </div>
+          <div class="stat-grid">
+            <div><span>等级</span><strong id="towerLevel">—</strong></div>
+            <div><span>攻击</span><strong id="towerDamage">—</strong></div>
+            <div><span>范围</span><strong id="towerRange">—</strong></div>
+          </div>
+          <div class="inspector-actions">
+            <button id="upgradeBtn" class="primary-button" disabled>升级</button>
+            <button id="sellBtn" class="secondary-button" disabled>撤回</button>
+          </div>
+        </section>
+
+        <section class="skill-card">
+          <div class="skill-topline">
+            <div>
+              <strong>月光守护</strong>
+              <small>全场奶龙暂停 3 秒</small>
+            </div>
+            <span>🌙</span>
+          </div>
+          <button id="skillBtn" class="skill-button">
+            <span id="skillText">立即释放</span>
+            <span id="skillCooldown"></span>
+          </button>
+        </section>
+
+        <section class="mission-card">
+          <div class="mission-header">
+            <span id="missionTitle">第一关 · 东西试探</span>
+            <strong id="waveProgress">待开始</strong>
+          </div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <p id="missionText">奶龙正从东西两侧靠近。先部署勇气玲娜，守住4号楼。</p>
+          <button id="startWaveBtn" class="start-button">开始第 1 关</button>
+        </section>
+
+        <p class="tip">提示：部署后点击角色可升级或撤回；空格键暂停，数字键 1–3 切换角色。</p>
+      </aside>
+    </section>
+  </main>
+
+  <div id="introModal" class="modal show">
+    <div class="modal-card intro-card">
+      <div class="modal-emblem character-emblem"><img src="assets/linabell.png" alt="玲娜贝儿"></div>
+      <p class="eyebrow">紧急守护任务</p>
+      <h2>奶龙正在包围<br>仁济由由生活园！</h2>
+      <p>请指挥玲娜贝儿守护队，在园区道路旁部署防线，保护地图中央的4号楼。五关之后，还有一只巨型奶龙……</p>
+      <div class="route-preview">
+        <span>北门 ↑</span><span>西门 ←</span><strong>4号楼</strong><span>→ 东门</span><span>↓ 南门</span>
+      </div>
+      <button id="enterGameBtn" class="modal-button">进入生活园</button>
+      <small>使用用户提供的真实地图制作 · 仅作个人娱乐试玩</small>
+    </div>
+  </div>
+
+  <div id="resultModal" class="modal">
+    <div class="modal-card result-card">
+      <div id="resultIcon" class="modal-emblem">🏆</div>
+      <p id="resultEyebrow" class="eyebrow">守护成功</p>
+      <h2 id="resultTitle">生活园安全了！</h2>
+      <p id="resultText"></p>
+      <div id="resultStats" class="result-stats"></div>
+      <button id="resultBtn" class="modal-button">下一关</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
